@@ -89,9 +89,9 @@ You can customize the way this rule works in various ways.
 
 Allow `DOMPurify.sanitize` method:
 
-```html    
+```html
 <script>
-    document.querySelector("p").innerHTML = DOMPurify.sanitize( unsafeHTML );
+    document.querySelector("p").innerHTML = DOMPurify.sanitize(unsafeHTML);
 </script>
 ```
 
@@ -103,17 +103,17 @@ Configuration:
     rules: {
       "nounsanitized/method": [
         "error",
-        { 
-            "escape": { 
-                "methods": ["DOMPurify.sanitize"] 
-            } 
+        {
+            "escape": {
+                "methods": ["DOMPurify.sanitize"]
+            }
         }],
       "nounsanitized/property": [
-        "error", 
-        { 
-            "escape": { 
-                "methods": ["DOMPurify.sanitize"] 
-            } 
+        "error",
+        {
+            "escape": {
+                "methods": ["DOMPurify.sanitize"]
+            }
         }],
     },
 }
