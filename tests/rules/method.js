@@ -991,7 +991,8 @@ eslintTester.run("method", rule, {
             code: "foo.replaceWithHTMLUnsafe(badness)",
             errors: [
                 {
-                    message: /Unsafe call to foo.replaceWithHTMLUnsafe for argument 0/,
+                    message:
+                        /Unsafe call to foo.replaceWithHTMLUnsafe for argument 0/,
                 },
             ],
         },
@@ -999,7 +1000,8 @@ eslintTester.run("method", rule, {
             code: "foo.beforeHTMLUnsafe(badness)",
             errors: [
                 {
-                    message: /Unsafe call to foo.beforeHTMLUnsafe for argument 0/,
+                    message:
+                        /Unsafe call to foo.beforeHTMLUnsafe for argument 0/,
                 },
             ],
         },
@@ -1007,7 +1009,8 @@ eslintTester.run("method", rule, {
             code: "foo.prependHTMLUnsafe(badness)",
             errors: [
                 {
-                    message: /Unsafe call to foo.prependHTMLUnsafe for argument 0/,
+                    message:
+                        /Unsafe call to foo.prependHTMLUnsafe for argument 0/,
                 },
             ],
         },
@@ -1015,7 +1018,8 @@ eslintTester.run("method", rule, {
             code: "foo.appendHTMLUnsafe(badness)",
             errors: [
                 {
-                    message: /Unsafe call to foo.appendHTMLUnsafe for argument 0/,
+                    message:
+                        /Unsafe call to foo.appendHTMLUnsafe for argument 0/,
                 },
             ],
         },
@@ -1023,7 +1027,8 @@ eslintTester.run("method", rule, {
             code: "foo.afterHTMLUnsafe(badness)",
             errors: [
                 {
-                    message: /Unsafe call to foo.afterHTMLUnsafe for argument 0/,
+                    message:
+                        /Unsafe call to foo.afterHTMLUnsafe for argument 0/,
                 },
             ],
         },
