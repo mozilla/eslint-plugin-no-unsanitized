@@ -55,6 +55,18 @@ const FANTASY_OPERATOR_OPTIONS = {
     },
 };
 
+const FANTASY_VALUELESS_WRITE_OPTIONS = {
+    languageOptions: {
+        parser: require("../parsers/fantasy-valueless-write"),
+    },
+};
+
+const FANTASY_VALUELESS_ASSIGNMENT_OPTIONS = {
+    languageOptions: {
+        parser: require("../parsers/fantasy-valueless-assignment"),
+    },
+};
+
 //------------------------------------------------------------------------------
 // Tests
 //------------------------------------------------------------------------------
@@ -195,6 +207,21 @@ eslintTester.run("property", rule, {
                     },
                 },
             ],
+        },
+
+        // #310: ++/-- on a traced variable always yields a number, which is safe
+        {
+            code: `function render() {
+              let n = 0;
+              n++;
+              document.getElementById("out").innerHTML = \`<b>\${n}</b>\`;
+            }`,
+        },
+        {
+            code: "let n = 0; --n; y.innerHTML = `${n}`;",
+        },
+        {
+            code: "let n = 0; n = 5; n--; ++n; y.innerHTML = n;",
         },
 
         // Typescript support valid cases
@@ -557,6 +584,16 @@ eslintTester.run("property", rule, {
             ...ECMA_VERSION_6_ONLY_OPTIONS,
         },
         {
+            // #310: a safe ++ must not mask an unsafe reassignment
+            code: "let n = 0; n = evil; n++; y.innerHTML = `${n}`;",
+            errors: [
+                {
+                    message:
+                        /Unsafe assignment to innerHTML \(Variable 'n' reassigned with unsafe value at \d+:\d+\)/,
+                },
+            ],
+        },
+        {
             code: "let copies = '<b>safe</b>'; copies = suddenlyUnsafe; y.innerHTML = copies;",
             errors: [
                 {
@@ -628,6 +665,35 @@ eslintTester.run("property", rule, {
                 },
             ],
             ...FANTASY_OPERATOR_OPTIONS,
+        },
+        {
+            // #310: a write reference without a value that is not `++`/`--`
+            // is reported as an unexpected shape, and the variable as unsafe.
+            code: "let n = 0; n §= ∅; y.innerHTML = n;",
+            errors: [
+                {
+                    message:
+                        "Error in no-unsanitized: Unexpected write reference. Please report a minimal code snippet to the developers at https://github.com/mozilla/eslint-plugin-no-unsanitized/issues/new?title=Unsupported%20write%20to%20variable%20without%20value%2C%20parent%20type%20AssignmentExpression",
+                    line: 1,
+                    column: 12,
+                },
+                {
+                    message:
+                        "Unsafe assignment to innerHTML (Variable 'n' reassigned with unknown value at 1:11)",
+                },
+            ],
+            ...FANTASY_VALUELESS_WRITE_OPTIONS,
+        },
+        {
+            // #310: a missing expression is reported as an unexpected shape, not a crash.
+            code: "y.innerHTML = ∅;",
+            errors: [
+                {
+                    message:
+                        "Error in no-unsanitized: Unexpected missing expression. Please report a minimal code snippet to the developers at https://github.com/mozilla/eslint-plugin-no-unsanitized/issues/new?title=Missing%20expression%20in%20assignment%20to%20innerHTML",
+                },
+            ],
+            ...FANTASY_VALUELESS_ASSIGNMENT_OPTIONS,
         },
 
         // Uninitialized variable declaration.
