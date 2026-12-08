@@ -9,13 +9,14 @@
         "url": "https://github.com/mozilla/eslint-plugin-no-unsanitized/issues"
     },
     "devDependencies": {
-        "@babel/core": "^7.29.0",
-        "@babel/eslint-parser": "^7.28.6",
-        "@babel/plugin-syntax-flow": "^7.28.6",
-        "@typescript-eslint/parser": "^8.54.0",
-        "eslint": "^9.0.0 || ^8.57.0",
+        "@babel/core": "^8.1.5",
+        "@babel/eslint-parser": "^8.1.5",
+        "@babel/plugin-syntax-flow": "^8.1.5",
+        "@eslint/js": "^10.0.0",
+        "@typescript-eslint/parser": "^8.56.0",
+        "eslint": "^10.0.0",
         "eslint-config-prettier": "^10.1.8",
-        "eslint-plugin-jsdoc": "^62.5.4",
+        "eslint-plugin-jsdoc": "^62.7.0",
         "globals": "^17.3.0",
         "mocha": "^12.0.0",
         "nyc": "^18.0.0",
@@ -42,7 +43,7 @@
         "url": "https://github.com/mozilla/eslint-plugin-no-unsanitized/issues"
     },
     "scripts": {
-        "test": "nyc mocha tests/rules/",
+        "test": "nyc mocha tests/plugin.js tests/rules/",
         "lint": "eslint . && prettier --check ."
     },
     "files": [

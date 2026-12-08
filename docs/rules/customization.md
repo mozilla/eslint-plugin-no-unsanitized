@@ -49,38 +49,30 @@ You can customize the way this rule works in various ways.
 ## Advanced configuration
 
 ```js
-{
-    "plugins": ["no-unsanitized"],
-    "rules": {
-        "no-unsanitized/method": [
-            "error",
-            {
-                disableDefault: true,
-                escape: {
-                    taggedTemplates: ["safeHTML"]
-                }
-            },
-            {
-                html: {
-                    properties: [0]
-                }
-            }
-        ],
-        "no-unsanitized/method": [
-            "error",
-            {
-                escape: {
-                    taggedTemplates: ["safeHTML"]
-                }
-            },
-            {
-                innerHTML: {
-                    objectMatches: ["document.*"]
-                }
-            }
-        ]
-    }
-}
+import nounsanitized from "eslint-plugin-no-unsanitized";
+
+export default [
+    nounsanitized.configs.recommended,
+    {
+        rules: {
+            "no-unsanitized/method": [
+                "error",
+                {
+                    defaultDisable: true,
+                    escape: {
+                        taggedTemplates: ["safeHTML"],
+                    },
+                },
+                {
+                    html: {
+                        properties: [0],
+                        objectMatches: ["^renderer$"],
+                    },
+                },
+            ],
+        },
+    },
+];
 ```
 
 ### Allow innerHTML when assignment happens through third-party sanitization library (DOMPurify)
@@ -89,34 +81,28 @@ You can customize the way this rule works in various ways.
 
 Allow `DOMPurify.sanitize` method:
 
-```html    
+```html
 <script>
-    document.querySelector("p").innerHTML = DOMPurify.sanitize( unsafeHTML );
+    document.querySelector("p").innerHTML = DOMPurify.sanitize(unsafeHTML);
 </script>
 ```
 
 Configuration:
 
 ```js
-{
-    plugins: { nounsanitized },
-    rules: {
-      "nounsanitized/method": [
-        "error",
-        { 
-            "escape": { 
-                "methods": ["DOMPurify.sanitize"] 
-            } 
-        }],
-      "nounsanitized/property": [
-        "error", 
-        { 
-            "escape": { 
-                "methods": ["DOMPurify.sanitize"] 
-            } 
-        }],
+import nounsanitized from "eslint-plugin-no-unsanitized";
+
+const options = { escape: { methods: ["DOMPurify.sanitize"] } };
+
+export default [
+    nounsanitized.configs.recommended,
+    {
+        rules: {
+            "no-unsanitized/method": ["error", options],
+            "no-unsanitized/property": ["error", options],
+        },
     },
-}
+];
 ```
 
 ### Override list of escaping functions for property assignments only

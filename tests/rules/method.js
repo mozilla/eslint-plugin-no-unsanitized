@@ -11,21 +11,18 @@
 const rule = require("../../lib/rules/method");
 const RuleTester = require("eslint").RuleTester;
 
-const PATH_TO_BABEL_ESLINT = `${process.cwd()}/node_modules/@babel/eslint-parser/`;
-const PATH_TO_TYPESCRIPT_ESLINT = `@typescript-eslint/parser`;
-
-const babelParser = require(PATH_TO_BABEL_ESLINT);
-const typescriptParser = require(PATH_TO_TYPESCRIPT_ESLINT);
+const babelParser = require("@babel/eslint-parser");
+const typescriptParser = require("@typescript-eslint/parser");
 
 const ECMA_VERSION_6_ONLY_OPTIONS = {
-    languageOptions: { parserOptions: { ecmaVersion: 6 } },
+    languageOptions: { ecmaVersion: 6 },
 };
 const ECMA_VERSION_8_ONLY_OPTIONS = {
-    languageOptions: { parserOptions: { ecmaVersion: 8 } },
+    languageOptions: { ecmaVersion: 8 },
 };
 
 const ECMA_VERSION_2020_ONLY_OPTIONS = {
-    languageOptions: { parserOptions: { ecmaVersion: 2020 } },
+    languageOptions: { ecmaVersion: 2020 },
 };
 
 const BABEL_ONLY_OPTIONS = {
@@ -49,10 +46,8 @@ const BABEL_OPTIONS_FOR_FLOW = {
 const TYPESCRIPT_OPTIONS = {
     languageOptions: {
         parser: typescriptParser,
-        parserOptions: {
-            ecmaVersion: 2018,
-            sourceType: "module",
-        },
+        ecmaVersion: 2018,
+        sourceType: "module",
     },
 };
 
@@ -991,7 +986,8 @@ eslintTester.run("method", rule, {
             code: "foo.replaceWithHTMLUnsafe(badness)",
             errors: [
                 {
-                    message: /Unsafe call to foo.replaceWithHTMLUnsafe for argument 0/,
+                    message:
+                        /Unsafe call to foo.replaceWithHTMLUnsafe for argument 0/,
                 },
             ],
         },
@@ -999,7 +995,8 @@ eslintTester.run("method", rule, {
             code: "foo.beforeHTMLUnsafe(badness)",
             errors: [
                 {
-                    message: /Unsafe call to foo.beforeHTMLUnsafe for argument 0/,
+                    message:
+                        /Unsafe call to foo.beforeHTMLUnsafe for argument 0/,
                 },
             ],
         },
@@ -1007,7 +1004,8 @@ eslintTester.run("method", rule, {
             code: "foo.prependHTMLUnsafe(badness)",
             errors: [
                 {
-                    message: /Unsafe call to foo.prependHTMLUnsafe for argument 0/,
+                    message:
+                        /Unsafe call to foo.prependHTMLUnsafe for argument 0/,
                 },
             ],
         },
@@ -1015,7 +1013,8 @@ eslintTester.run("method", rule, {
             code: "foo.appendHTMLUnsafe(badness)",
             errors: [
                 {
-                    message: /Unsafe call to foo.appendHTMLUnsafe for argument 0/,
+                    message:
+                        /Unsafe call to foo.appendHTMLUnsafe for argument 0/,
                 },
             ],
         },
@@ -1023,7 +1022,8 @@ eslintTester.run("method", rule, {
             code: "foo.afterHTMLUnsafe(badness)",
             errors: [
                 {
-                    message: /Unsafe call to foo.afterHTMLUnsafe for argument 0/,
+                    message:
+                        /Unsafe call to foo.afterHTMLUnsafe for argument 0/,
                 },
             ],
         },

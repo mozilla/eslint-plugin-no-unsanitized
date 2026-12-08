@@ -8,12 +8,11 @@ on:
 
 jobs:
     ci:
-        name: "Test: Node ${{ matrix.node-version }} - ESLint ${{ matrix.eslint-version }}"
+        name: "Test on Node ${{ matrix.node-version }}"
         runs-on: ubuntu-latest
         strategy:
             matrix:
-                eslint-version: [9.x]
-                node-version: [22.x, 20.x]
+                node-version: [22.x, 24.x]
         steps:
             - uses: actions/checkout@v7
 
@@ -24,9 +23,6 @@ jobs:
 
             - name: Install
               run: npm ci
-
-            - name: Use ESLint ${{ matrix.eslint-version }}
-              run: npm install eslint@${{ matrix.eslint-version }}
 
             - name: Lint
               run: npm run lint

@@ -11,14 +11,11 @@
 const rule = require("../../lib/rules/property");
 const RuleTester = require("eslint").RuleTester;
 
-const PATH_TO_BABEL_ESLINT = `${process.cwd()}/node_modules/@babel/eslint-parser/`;
-const PATH_TO_TYPESCRIPT_ESLINT = `@typescript-eslint/parser`;
-
-const babelParser = require(PATH_TO_BABEL_ESLINT);
-const typescriptParser = require(PATH_TO_TYPESCRIPT_ESLINT);
+const babelParser = require("@babel/eslint-parser");
+const typescriptParser = require("@typescript-eslint/parser");
 
 const ECMA_VERSION_6_ONLY_OPTIONS = {
-    languageOptions: { parserOptions: { ecmaVersion: 6 } },
+    languageOptions: { ecmaVersion: 6 },
 };
 
 const BABEL_ONLY_OPTIONS = {
@@ -42,10 +39,8 @@ const BABEL_OPTIONS_FOR_FLOW = {
 const TYPESCRIPT_OPTIONS = {
     languageOptions: {
         parser: typescriptParser,
-        parserOptions: {
-            ecmaVersion: 2018,
-            sourceType: "module",
-        },
+        ecmaVersion: 2018,
+        sourceType: "module",
     },
 };
 
@@ -233,7 +228,7 @@ eslintTester.run("property", rule, {
             ...BABEL_OPTIONS_FOR_FLOW,
         },
         {
-            code: "(x: HTMLElement).innerHTML = '<b>safe</b>'",
+            code: "const text: string = '<b>safe</b>'; (x: HTMLElement).innerHTML = text;",
             ...BABEL_OPTIONS_FOR_FLOW,
         },
         {

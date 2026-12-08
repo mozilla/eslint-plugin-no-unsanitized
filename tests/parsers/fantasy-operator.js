@@ -5,14 +5,15 @@
  * Source code: a.innerHTML §= b
  */
 
-exports.parse = () => ({
+exports.parse = (code) => ({
     type: "Program",
-    start: 0,
-    end: 5,
-    loc: {},
+    loc: {
+        start: { line: 1, column: 0 },
+        end: { line: 1, column: code.length },
+    },
     comments: [],
     errors: [],
-    range: [0, 5],
+    range: [0, code.length],
     tokens: [],
     body: [
         {

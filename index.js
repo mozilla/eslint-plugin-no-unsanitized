@@ -12,8 +12,9 @@ const rules = {
 
 const plugin = {
     meta: {
-        name: "eslint-plugin-no-unsanitized",
+        name: packageJSON.name,
         version: packageJSON.version,
+        namespace: "no-unsanitized",
     },
     rules: {
         property: require("./lib/rules/property"),
