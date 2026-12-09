@@ -5,13 +5,15 @@ checks for function calls. The idea of these checks is to ensure that certain in
 coding patterns are avoided in your codebase. We encourage developers
 to use HTML sanitizers or escapers to mitigate those insecure patterns.
 
-## Unsafe call to insertAdjacentHTML, document.write or document.writeln
+## Unsafe call to insertAdjacentHTML, createContextualFragment, document.write or document.writeln
 
 This error message suggests that you are using an unsafe coding
-pattern. Please do not simply call functions like `insertAdjacentHTML` with a
-variable parameter, as this might cause Cross-Site Scripting (XSS)
-vulnerabilities. We encourage you to construct DOM nodes using `createElement`
-and changing their attributes (e.g., `textContent`, `classList`) instead.
+pattern. Please do not simply call functions like `insertAdjacentHTML` or
+`createContextualFragment` with a variable parameter, as this might cause
+Cross-Site Scripting (XSS) vulnerabilities. `Range.createContextualFragment()`
+parses its argument as HTML, just like `insertAdjacentHTML()`. We encourage you
+to construct DOM nodes using `createElement` and changing their attributes
+(e.g., `textContent`, `classList`) instead.
 
 ### Further Reading
 
