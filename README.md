@@ -18,8 +18,12 @@ of our products and services.
 
 ## method
 
-The _method_ rule disallows certain function calls.
-E.g., `document.write()`, `insertAdjacentHTML()` or `createContextualFragment()`.
+The _method_ rule disallows certain function calls:
+
+* `document.write()`
+* `insertAdjacentHTML()`
+* `createContextualFragment()`
+
 See [docs/rules/method.md](docs/rules/method.md) for more.
 
 ## property
