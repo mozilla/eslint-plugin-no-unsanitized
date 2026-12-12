@@ -4,8 +4,8 @@
 
 These rules disallow unsafe coding practices that may result into security
 vulnerabilities. We will disallow assignments (e.g., to innerHTML) as well as
-calls (e.g., to insertAdjacentHTML) without the use of a pre-defined escaping
-function. The escaping functions must be called with a template string.
+calls (e.g., to insertAdjacentHTML or createContextualFragment) without the use
+of a pre-defined escaping function. The escaping functions must be called with a template string.
 The function names are hardcoded as `Sanitizer.escapeHTML` and `escapeHTML`.
 The plugin also supports the
 [Sanitizer API](https://developer.mozilla.org/en-US/docs/Web/API/HTML_Sanitizer_API)
@@ -18,8 +18,12 @@ of our products and services.
 
 ## method
 
-The _method_ rule disallows certain function calls.
-E.g., `document.write()` or `insertAdjacentHTML()`.
+The _method_ rule disallows certain function calls:
+
+* `document.write()`
+* `insertAdjacentHTML()`
+* `createContextualFragment()`
+
 See [docs/rules/method.md](docs/rules/method.md) for more.
 
 ## property
