@@ -12,10 +12,9 @@ pattern. Please do not simply call functions like `insertAdjacentHTML` or
 `createContextualFragment` with a variable parameter, as this might cause
 Cross-Site Scripting (XSS) vulnerabilities. `Range.createContextualFragment()`
 parses its argument as HTML, just like `insertAdjacentHTML()`. We encourage you
-to construct DOM nodes using `createElement` and changing their attributes
-(e.g., `textContent`, `classList`) instead. Where HTML must be parsed from a
-string, prefer `Element.setHTML()` or `Document.parseHTML()`: both sanitize by
-default, unlike a `createElement`-based construction.
+to construct DOM nodes with text and attributes (e.g., `textContent`,
+`classList`) instead. Where HTML must be parsed from a string, prefer
+`Element.setHTML()` or `Document.parseHTML()`: both sanitize by default.
 
 ### Further Reading
 

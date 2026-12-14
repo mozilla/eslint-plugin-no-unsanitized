@@ -20,9 +20,13 @@ of our products and services.
 
 The _method_ rule disallows certain function calls:
 
-* `document.write()`
-* `insertAdjacentHTML()`
-* `createContextualFragment()`
+- `document.write()` and `document.writeln()`
+- `insertAdjacentHTML()`
+- `createContextualFragment()`
+- `import()`
+- `setHTMLUnsafe()`
+- `replaceWithHTMLUnsafe()`, `beforeHTMLUnsafe()`, `prependHTMLUnsafe()`,
+  `appendHTMLUnsafe()` and `afterHTMLUnsafe()`
 
 See [docs/rules/method.md](docs/rules/method.md) for more.
 
