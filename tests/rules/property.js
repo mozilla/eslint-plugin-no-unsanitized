@@ -66,6 +66,9 @@ eslintTester.run("property", rule, {
     // XXX this does not find z['innerHTML'] and the like.
 
     valid: [
+        {
+            code: "settings.variableTracing = setting;",
+        },
         // tests for innerHTML equals
         {
             code: "a.innerHTML = '';",
