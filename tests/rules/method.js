@@ -1032,5 +1032,59 @@ eslintTester.run("method", rule, {
                 },
             ],
         },
+        {
+            code: "foo.streamHTMLUnsafe(badness)",
+            errors: [
+                {
+                    message:
+                        /Unsafe call to foo.streamHTMLUnsafe for argument 0/,
+                },
+            ],
+        },
+        {
+            code: "foo.streamReplaceWithHTMLUnsafe(badness)",
+            errors: [
+                {
+                    message:
+                        /Unsafe call to foo.streamReplaceWithHTMLUnsafe for argument 0/,
+                },
+            ],
+        },
+        {
+            code: "foo.streamBeforeHTMLUnsafe(badness)",
+            errors: [
+                {
+                    message:
+                        /Unsafe call to foo.streamBeforeHTMLUnsafe for argument 0/,
+                },
+            ],
+        },
+        {
+            code: "foo.streamPrependHTMLUnsafe(badness)",
+            errors: [
+                {
+                    message:
+                        /Unsafe call to foo.streamPrependHTMLUnsafe for argument 0/,
+                },
+            ],
+        },
+        {
+            code: "foo.streamAppendHTMLUnsafe(badness)",
+            errors: [
+                {
+                    message:
+                        /Unsafe call to foo.streamAppendHTMLUnsafe for argument 0/,
+                },
+            ],
+        },
+        {
+            code: "foo.streamAfterHTMLUnsafe(badness)",
+            errors: [
+                {
+                    message:
+                        /Unsafe call to foo.streamAfterHTMLUnsafe for argument 0/,
+                },
+            ],
+        },
     ],
 });
