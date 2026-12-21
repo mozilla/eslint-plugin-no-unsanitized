@@ -428,6 +428,11 @@ eslintTester.run("method", rule, {
             // # 307: disallow afterHTMLUnsafe, but OK with static string.
             code: "foo.afterHTMLUnsafe('static string')",
         },
+        {
+            // #194: a yielded value that is called must not throw
+            code: "function* saga() { const t = (yield select())(); }",
+            ...ECMA_VERSION_6_ONLY_OPTIONS,
+        },
     ],
 
     // Examples of code that should trigger the rule
