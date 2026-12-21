@@ -62,6 +62,12 @@ const FANTASY_CALLEE_OPTIONS = {
     },
 };
 
+const FANTASY_VALUELESS_OPERAND_OPTIONS = {
+    languageOptions: {
+        parser: require("../parsers/fantasy-valueless-operand"),
+    },
+};
+
 //------------------------------------------------------------------------------
 // Tests
 //------------------------------------------------------------------------------
@@ -73,6 +79,10 @@ eslintTester.run("method", rule, {
     // XXX this does not find z['innerHTML'] and the like.
 
     valid: [
+        // #310: ++/-- on a traced variable always yields a number, which is safe
+        {
+            code: "let n = 0; n++; x.insertAdjacentHTML('beforebegin', `<b>${n}</b>`);",
+        },
         // tests for insertAdjacentHTML calls
         {
             code: "n.insertAdjacentHTML('afterend', 'meh');",
@@ -432,6 +442,16 @@ eslintTester.run("method", rule, {
 
     // Examples of code that should trigger the rule
     invalid: [
+        {
+            // #310: a safe ++ must not mask an unsafe reassignment
+            code: "let n = 0; n = evil; n++; x.insertAdjacentHTML('beforebegin', `${n}`);",
+            errors: [
+                {
+                    message:
+                        /Unsafe call to x.insertAdjacentHTML for argument 1 \(Variable 'n' reassigned with unsafe value at \d+:\d+\)/,
+                },
+            ],
+        },
         /* XXX Do NOT change the error strings below without review from freddy:
          * The strings are optimized for SEO and understandability.
          * The developer can search for them and will find this MDN article:
@@ -949,6 +969,17 @@ eslintTester.run("method", rule, {
                 {
                     message:
                         "Error in no-unsanitized: Unexpected Callee. Please report a minimal code snippet to the developers at https://github.com/mozilla/eslint-plugin-no-unsanitized/issues/new?title=Unsupported%20Callee%20of%20type%20FantasyCallee%20for%20CallExpression",
+                },
+            ],
+        },
+        {
+            // #310: a missing nested expression is reported as an unexpected shape, not a crash.
+            code: 'x.insertAdjacentHTML("beforebegin", "a" + ∅);',
+            ...FANTASY_VALUELESS_OPERAND_OPTIONS,
+            errors: [
+                {
+                    message:
+                        "Error in no-unsanitized: Unexpected missing expression. Please report a minimal code snippet to the developers at https://github.com/mozilla/eslint-plugin-no-unsanitized/issues/new?title=Missing%20expression%20in%20argument%201%20of%20CallExpression",
                 },
             ],
         },
