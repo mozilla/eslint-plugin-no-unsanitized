@@ -428,6 +428,24 @@ eslintTester.run("method", rule, {
             // # 307: disallow afterHTMLUnsafe, but OK with static string.
             code: "foo.afterHTMLUnsafe('static string')",
         },
+        {
+            // #263: a SequenceExpression evaluating to a function is not a sink
+            code: "(0, function (a) { return a; })(x);",
+        },
+        {
+            // #263: reduced from the compiled Vue code in the report
+            code: "const fn = function () { var n; return ((n = 1), function () { return n.apply(this, arguments); })(); };",
+            ...ECMA_VERSION_6_ONLY_OPTIONS,
+        },
+        {
+            // #263: nested SequenceExpressions
+            code: "(0, (1, function () {}))(x);",
+        },
+        {
+            // #263: SequenceExpression used as a template tag
+            code: "(0, function (s) { return s; })`x`;",
+            ...ECMA_VERSION_6_ONLY_OPTIONS,
+        },
     ],
 
     // Examples of code that should trigger the rule
@@ -610,6 +628,37 @@ eslintTester.run("method", rule, {
             // basic support for SequenceExpressions, which always return the last item - fixes #113
             code: "(0, node.insertAdjacentHTML)('beforebegin', evil);",
             ...ECMA_VERSION_6_ONLY_OPTIONS,
+            errors: [
+                {
+                    message:
+                        "Unsafe call to node.insertAdjacentHTML for argument 1",
+                },
+            ],
+        },
+        {
+            // #263: nested SequenceExpressions still reach the called method
+            code: "(0, (1, node.insertAdjacentHTML))('beforebegin', evil);",
+            errors: [
+                {
+                    message:
+                        "Unsafe call to node.insertAdjacentHTML for argument 1",
+                },
+            ],
+        },
+        {
+            // #263: assignment as the last expression of a SequenceExpression
+            code: "(0, a = node.insertAdjacentHTML)('beforebegin', evil);",
+            errors: [
+                {
+                    message:
+                        "Unsafe call to node.insertAdjacentHTML for argument 1",
+                },
+            ],
+        },
+        {
+            // #263: TypeScript non-null assertion as the last expression of a SequenceExpression
+            code: "(0, node.insertAdjacentHTML!)('beforebegin', evil);",
+            ...TYPESCRIPT_OPTIONS,
             errors: [
                 {
                     message:
