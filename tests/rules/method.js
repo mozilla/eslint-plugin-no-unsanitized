@@ -73,6 +73,10 @@ eslintTester.run("method", rule, {
     // XXX this does not find z['innerHTML'] and the like.
 
     valid: [
+        {
+            // Regression test for #316
+            code: "settings.variableTracing(true);",
+        },
         // tests for insertAdjacentHTML calls
         {
             code: "n.insertAdjacentHTML('afterend', 'meh');",
