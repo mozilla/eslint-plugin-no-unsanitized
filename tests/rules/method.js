@@ -428,6 +428,34 @@ eslintTester.run("method", rule, {
             // # 307: disallow afterHTMLUnsafe, but OK with static string.
             code: "foo.afterHTMLUnsafe('static string')",
         },
+        {
+            // #115: `baz` is called on the bound function, and is not a sink.
+            code: "foo.bind(bar).baz()",
+        },
+        {
+            code: 'document.body.insertAdjacentHTML.bind(document.body)("afterend", "harmless")',
+        },
+        {
+            // #115: the result of a call that is not a bind() stays unknown.
+            code: "getInserter()('afterend', evil)",
+        },
+        {
+            code: "foo.insertAdjacentHTML.toString(foo)('afterend', evil)",
+        },
+        {
+            // #115: a spread `thisArg` may carry prepended arguments as well,
+            // so we cannot tell where `evil` ends up.
+            code: "document.body.insertAdjacentHTML.bind(...l)('afterend', evil);",
+            ...ECMA_VERSION_2020_ONLY_OPTIONS,
+        },
+        {
+            // #115: binding a callee we cannot name must stay quiet, rather
+            // than report it as an unsupported callee.
+            code: "(class {}).bind(null)()",
+        },
+        {
+            code: "(0, function () {}).bind(null)()",
+        },
     ],
 
     // Examples of code that should trigger the rule
@@ -1029,6 +1057,96 @@ eslintTester.run("method", rule, {
                 {
                     message:
                         /Unsafe call to foo.afterHTMLUnsafe for argument 0/,
+                },
+            ],
+        },
+        {
+            // #115: bound calls are checked like direct calls.
+            code: 'document.body.insertAdjacentHTML.bind(document.body)("afterend", foo)',
+            errors: [
+                {
+                    message:
+                        /Unsafe call to document.body.insertAdjacentHTML for argument 1/,
+                },
+            ],
+        },
+        {
+            // #115: bind() may also provide the arguments.
+            code: 'document.body.insertAdjacentHTML.bind(document.body, "afterend")(foo)',
+            errors: [
+                {
+                    message:
+                        /Unsafe call to document.body.insertAdjacentHTML for argument 1/,
+                },
+            ],
+        },
+        {
+            // #115: objectMatches still applies to the bound method.
+            code: "document.write.bind(document)(foo)",
+            errors: [
+                {
+                    message: /Unsafe call to document.write for argument 0/,
+                },
+            ],
+        },
+        {
+            // #115: binding an already bound function.
+            code: 'document.body.insertAdjacentHTML.bind(a).bind(b)("afterend", foo)',
+            errors: [
+                {
+                    message:
+                        /Unsafe call to document.body.insertAdjacentHTML for argument 1/,
+                },
+            ],
+        },
+        {
+            // #115: a sink does not need to be a property.
+            code: "insertAdjacentHTML.bind(foo)('afterend', evil)",
+            errors: [
+                {
+                    message: /Unsafe call to insertAdjacentHTML for argument 1/,
+                },
+            ],
+        },
+        {
+            // #115: type annotations do not hide the bound method.
+            code: "foo.insertAdjacentHTML!.bind(foo)('afterend', evil)",
+            errors: [
+                {
+                    message:
+                        /Unsafe call to foo.insertAdjacentHTML for argument 1/,
+                },
+            ],
+            ...TYPESCRIPT_OPTIONS,
+        },
+        {
+            code: "(foo.insertAdjacentHTML: Function).bind(foo)('afterend', evil)",
+            errors: [
+                {
+                    message:
+                        /Unsafe call to foo.insertAdjacentHTML for argument 1/,
+                },
+            ],
+            ...BABEL_OPTIONS_FOR_FLOW,
+        },
+        {
+            // #115: a trailing spread does not hide the arguments before it.
+            code: "document.body.insertAdjacentHTML.bind(document.body, 'afterend', foo, ...rest)()",
+            errors: [
+                {
+                    message:
+                        /Unsafe call to document.body.insertAdjacentHTML for argument 1/,
+                },
+            ],
+            ...ECMA_VERSION_2020_ONLY_OPTIONS,
+        },
+        {
+            // #115: binding an already reported call reports it just once.
+            code: "(document.body.insertAdjacentHTML`afterend${foo}`).bind(null)()",
+            errors: [
+                {
+                    message:
+                        /Unsafe call to document.body.insertAdjacentHTML for argument 1/,
                 },
             ],
         },
