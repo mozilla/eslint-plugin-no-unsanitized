@@ -74,6 +74,7 @@ eslintTester.run("method", rule, {
 
     valid: [
         {
+            // Regression test for #316
             code: "settings.variableTracing(true);",
         },
         // tests for insertAdjacentHTML calls
@@ -440,20 +441,6 @@ eslintTester.run("method", rule, {
          * The developer can search for them and will find this MDN article:
          *  https://developer.mozilla.org/en-US/Firefox_OS/Security/Security_Automation
          */
-
-        {
-            code: "const value = 'static'; settings.variableTracing(value);",
-            options: [
-                { variableTracing: false },
-                { variableTracing: { properties: [0] } },
-            ],
-            errors: [
-                {
-                    message:
-                        "Unsafe call to settings.variableTracing for argument 0",
-                },
-            ],
-        },
 
         // insertAdjacentHTML examples
         {

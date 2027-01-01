@@ -67,6 +67,7 @@ eslintTester.run("property", rule, {
 
     valid: [
         {
+            // Regression test for #316
             code: "settings.variableTracing = setting;",
         },
         // tests for innerHTML equals
